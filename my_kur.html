@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нарын шаарынын дүкөндөрү</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            padding-top: 20px;
+            padding-bottom: 50px;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .city-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.4s;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            background: white;
+            height: 100%;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        .street-card {
+            border-top: 6px solid #1e3c72;
+            text-align: center;
+            padding: 40px 20px;
+            cursor: pointer;
+        }
+        .street-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+        .shop-count {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        .shop-card {
+            border-left: 6px solid #FF9800;
+            text-align: center;
+            padding: 35px 20px;
+            cursor: pointer;
+        }
+        .shop-name {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #2a5298;
+            margin-bottom: 15px;
+        }
+        .category-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            height: 100%;
+        }
+        .category-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        .category-icon {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        .category-name {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 100%;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+        }
+        .product-image {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #eee;
+        }
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+            height: 60px;
+            overflow: hidden;
+        }
+        .product-price {
+            color: #2E7D32;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+        .product-unit {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .product-stock {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .stock-low {
+            color: #ff9800;
+            font-weight: 600;
+        }
+        .stock-out {
+            color: #dc3545;
+            font-weight: 600;
+        }
+        .btn-add-to-cart {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .btn-add-to-cart:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        .btn-add-product {
+            background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .btn-add-shop {
+            background: linear-gradient(135deg, #9C27B0 0%, #7B1FA2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .btn-back {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .breadcrumb {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .cart-badge {
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cart-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 152, 0, 0.4);
+        }
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .cart-modal.open {
+            right: 0;
+        }
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+        .cart-overlay.show {
+            display: block;
+        }
+        .cart-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .cart-body {
+            padding: 20px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item-name {
+            flex: 1;
+            font-weight: 500;
+        }
+        .cart-item-price {
+            font-weight: 600;
+            color: #2E7D32;
+            margin: 0 15px;
+        }
+        .cart-item-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .cart-total {
+            background: linear-gradient(135deg, #2E7D32 0%, #4CAF50 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: slideIn 0.3s ease-out;
+            border-radius: 10px;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .street-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .current-shop-info {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .current-shop-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e3c72;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 50px 20px;
+            color: #666;
+        }
+        .cart-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .btn-cart-action {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-checkout {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+        .btn-clear {
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #dee2e6;
+        }
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 15px;
+        }
+        .cart-quantity-btn {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            border: none;
+            background: #e9ecef;
+            color: #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .cart-quantity-value {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+        .modal-overlay.show {
+            display: block;
+        }
+        .modal-content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            z-index: 1001;
+            width: 90%;
+            max-width: 500px;
+            display: none;
+        }
+        .modal-content.open {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .image-preview {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #ddd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        .image-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        .btn-close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        .default-product-image {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .default-product-image i {
+            font-size: 3rem;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-edit {
+            background: #2196F3;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            flex: 1;
+        }
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            flex: 1;
+        }
+        .stock-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        .btn-stock {
+            background: #6c757d;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .stock-input {
+            width: 60px;
+            text-align: center;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .management-panel {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        .management-title {
+            color: #1e3c72;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .btn-management {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        .btn-management:hover {
+            background: #5a6268;
+        }
+        .shop-type-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        .shop-type-supermarket {
+            background: #4CAF50;
+            color: white;
+        }
+        .shop-type-grocery {
+            background: #2196F3;
+            color: white;
+        }
+        .shop-type-auto {
+            background: #FF9800;
+            color: white;
+        }
+        .shop-type-general {
+            background: #9C27B0;
+            color: white;
+        }
+        .stock-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+        }
+        .stock-good {
+            background: #d4edda;
+            color: #155724;
+        }
+        .stock-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .stock-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <!-- Товар кошуу модалдык терезеси -->
+    <div class="modal-overlay" id="modalOverlay" onclick="жабууБаардыкМодалдарды()"></div>
+    
+    <div class="modal-content" id="addProductModal">
+        <button class="btn-close-modal" onclick="жабууБаардыкМодалдарды()">×</button>
+        <h4 class="text-center mb-4" style="color: #1e3c72;">ЖАҢЫ ТОВАР КОШУУ</h4>
+        <div class="form-group">
+            <label>Товардын аты</label>
+            <input type="text" id="productName" class="form-control" placeholder="Мисалы: Coca-Cola 1.5л">
+        </div>
+        <div class="form-group">
+            <label>Баасы (сом)</label>
+            <input type="number" id="productPrice" class="form-control" placeholder="Мисалы: 85">
+        </div>
+        <div class="form-group">
+            <label>Өлчөмү</label>
+            <input type="text" id="productUnit" class="form-control" placeholder="Мисалы: 1.5л">
+        </div>
+        <div class="form-group">
+            <label>Саны</label>
+            <input type="number" id="productStock" class="form-control" placeholder="Мисалы: 50" value="50">
+        </div>
+        <div class="form-group">
+            <label>Сүрөт URL (мисалы: https://images.unsplash.com/photo-...)</label>
+            <input type="text" id="productImageUrl" class="form-control" placeholder="Сүрөт дарегин киргизиңиз">
+        </div>
+        <div class="image-preview" id="imagePreview">
+            <div class="text-center text-muted">
+                <i class="fas fa-image fa-3x mb-3"></i>
+                <p>Сүрөт көрүнөт</p>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-secondary flex-grow-1" onclick="жабууБаардыкМодалдарды()">Жабуу</button>
+            <button class="btn btn-primary flex-grow-1" onclick="товардыСактоо()">Сактоо</button>
+        </div>
+    </div>
+
+    <!-- Дүкөн кошуу модалдык терезеси -->
+    <div class="modal-content" id="addShopModal">
+        <button class="btn-close-modal" onclick="жабууБаардыкМодалдарды()">×</button>
+        <h4 class="text-center mb-4" style="color: #1e3c72;">ЖАҢЫ ДҮКӨН КОШУУ</h4>
+        <div class="form-group">
+            <label>Дүкөн аты</label>
+            <input type="text" id="shopName" class="form-control" placeholder="Мисалы: ЖАҢЫ ДҮКӨН">
+        </div>
+        <div class="form-group">
+            <label>Дүкөн түрү</label>
+            <select id="shopType" class="form-control">
+                <option value="Дүкөн">Дүкөн</option>
+                <option value="Супермаркет">Супермаркет</option>
+                <option value="Жаймакана">Жаймакана</option>
+                <option value="Автодеталдар">Автодеталдар</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Иш убактысы</label>
+            <input type="text" id="shopHours" class="form-control" placeholder="Мисалы: 8:00-20:00" value="8:00-20:00">
+        </div>
+        <div class="form-group">
+            <label>Баалоо (1-5)</label>
+            <input type="number" id="shopRating" class="form-control" placeholder="Мисалы: 4.5" min="1" max="5" step="0.1" value="4.0">
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-secondary flex-grow-1" onclick="жабууБаардыкМодалдарды()">Жабуу</button>
+            <button class="btn btn-primary flex-grow-1" onclick="дүкөндүСактоо()">Сактоо</button>
+        </div>
+    </div>
+
+    <!-- Товар саны кошуу модалдык терезеси -->
+    <div class="modal-content" id="addStockModal">
+        <button class="btn-close-modal" onclick="жабууБаардыкМодалдарды()">×</button>
+        <h4 class="text-center mb-4" style="color: #1e3c72;">ТОВАР САНЫН КОШУУ</h4>
+        <div class="form-group">
+            <label id="stockProductName">Товар аты</label>
+            <input type="number" id="addStockAmount" class="form-control" placeholder="Кошула турган саны" min="1" value="10">
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-secondary flex-grow-1" onclick="жабууБаардыкМодалдарды()">Жабуу</button>
+            <button class="btn btn-primary flex-grow-1" onclick="санынКошуу()">Кошуу</button>
+        </div>
+    </div>
+
+    <!-- Себет модалдык терезеси -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h4><i class="fas fa-shopping-cart me-2"></i>Менин себетим</h4>
+            <button class="btn btn-sm btn-light mt-2" onclick="себеттиЖабуу()">
+                <i class="fas fa-times"></i> Жабуу
+            </button>
+        </div>
+        <div class="cart-body">
+            <div id="себетТоварларКонтейнер"></div>
+            <div id="бошСебетЖарлыгы" class="empty-cart" style="display: none;">
+                <i class="fas fa-shopping-cart fa-3x mb-3 text-muted"></i>
+                <h5>Себет бош</h5>
+                <p>Товарларды кошуу үчүн дүкөндөргө кириңиз</p>
+            </div>
+            <div id="себетЖыйынтыгы" style="display: none;">
+                <div class="cart-total">
+                    <h5>Жалпы сумма</h5>
+                    <p id="себетТоварларСаны">0 товар</p>
+                    <h3 id="себетЖалпыСуммасы">0 сом</h3>
+                </div>
+                <div class="cart-actions">
+                    <button class="btn-cart-action btn-clear" onclick="себеттиТазалоо()">
+                        <i class="fas fa-trash me-2"></i>Тазалоо
+                    </button>
+                    <button class="btn-cart-action btn-checkout" onclick="сатыпАлуу()">
+                        <i class="fas fa-credit-card me-2"></i>Сатып алуу
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Башкы бөлүм -->
+        <div class="header">
+            <h1 class="city-title">НАРЫН</h1>
+            <p class="lead mb-0">Шаардын дүкөндөрү жана товарлары - Башкаруу системасы</p>
+        </div>
+
+        <!-- Башкаруу панели -->
+        <div class="management-panel">
+            <h5 class="management-title"><i class="fas fa-cogs me-2"></i>Башкаруу баскычтары</h5>
+            <button class="btn-management" onclick="жаныКөчөКошуу()">
+                <i class="fas fa-plus me-1"></i>Көчө кошуу
+            </button>
+            <button class="btn-management" onclick="көчөлөрдүБашкаруу()">
+                <i class="fas fa-edit me-1"></i>Көчөлөрдү түзөтүү
+            </button>
+            <button class="btn-management" onclick="бардыкТоварлардыКөрсөтүү()">
+                <i class="fas fa-boxes me-1"></i>Бардык товарлар
+            </button>
+            <button class="btn-management" onclick="статистикаКөрсөтүү()">
+                <i class="fas fa-chart-bar me-1"></i>Статистика
+            </button>
+        </div>
+
+        <!-- Навигация -->
+        <nav aria-label="breadcrumb" id="навигацияКөмөкчүсү">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item active"><i class="fas fa-map-marker-alt me-2"></i>КӨЧӨЛӨР</li>
+            </ol>
+        </nav>
+
+        <!-- Себет жана артка баруу баскычы -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <button class="btn btn-back" onclick="арткаБаруу()" style="display: none;">
+                <i class="fas fa-arrow-left me-2"></i>Артка
+            </button>
+            <div id="себетМаалыматы" class="cart-badge" onclick="себеттиАчуу()" style="display: none;">
+                <i class="fas fa-shopping-cart me-2"></i>
+                Себет: <span id="себетСан">0</span> товар
+            </div>
+        </div>
+
+        <!-- Негизги мазмун -->
+        <div id="негизгиМазмун"></div>
+
+        <!-- Футер -->
+        <footer class="text-center mt-5 pt-4 text-muted">
+            <p>© 2026 Нарын шаарынын дүкөндөрү - Башкаруу системасы</p>
+            <p class="small">Эмилбек уулу Эмир</p>
+            <p>ИВТ-22</p>
+        </footer>
+    </div>
+
+    <script>
+        // Колдонмо маалыматтары
+        let маалыматтар = JSON.parse(localStorage.getItem('нарынМаалыматтар')) || {
+            көчөлөр: [
+                { id: 1, аталышы: 'РТС', дүкөндөр: 2 },
+                { id: 2, аталышы: 'МОСКОВСКИЙ', дүкөндөр: 1 },
+                { id: 3, аталышы: '64', дүкөндөр: 3 },
+                { id: 4, аталышы: 'БОРБОР', дүкөндөр: 3 },
+                { id: 5, аталышы: 'ГОРОДОК', дүкөндөр: 3 },
+                { id: 6, аталышы: 'ЖАНЫ-ЖОЛ', дүкөндөр: 3 }
+            ],
+            дүкөндөр: {
+                1: [ // РТС
+                    { id: 101, аталышы: 'КУРЖУН', түрү: 'Супермаркет', баалоо: 4.3, ишУбактысы: '8:00-20:00' },
+                    { id: 102, аталышы: 'ЭЛДИК', түрү: 'Дүкөн', баалоо: 4.0, ишУбактысы: '9:00-19:00' }
+                ],
+                2: [ // МОСКОВСКИЙ
+                    { id: 201, аталышы: 'САЙКАЛ', түрү: 'Супермаркет', баалоо: 4.5, ишУбактысы: '8:00-22:00' }
+                ],
+                3: [ // 64
+                    { id: 301, аталышы: 'АСЕЛ', түрү: 'Дүкөн', баалоо: 4.2, ишУбактысы: '8:00-20:00' },
+                    { id: 302, аталышы: 'РАМАЗАН', түрү: 'Автодеталдар', баалоо: 4.7, ишУбактысы: '9:00-18:00' },
+                    { id: 303, аталышы: 'ОСИПА АПА', түрү: 'Жаймакана', баалоо: 4.8, ишУбактысы: '8:00-19:00' }
+                ],
+                4: [ // БОРБОР
+                    { id: 401, аталышы: 'ГЛОБУС', түрү: 'Супермаркет', баалоо: 4.6, ишУбактысы: '9:00-21:00' },
+                    { id: 402, аталышы: 'АК-ТИЛЕК', түрү: 'Дүкөн', баалоо: 4.4, ишУбактысы: '8:00-20:00' },
+                    { id: 403, аталышы: 'АСЕЛ', түрү: 'Дүкөн', баалоо: 4.3, ишУбактысы: '8:00-20:00' }
+                ],
+                5: [ // ГОРОДОК
+                    { id: 501, аталышы: 'САЙКАЛ 2', түрү: 'Супермаркет', баалоо: 4.4, ишУбактысы: '8:00-21:00' },
+                    { id: 502, аталышы: 'АК-БАТА', түрү: 'Дүкөн', баалоо: 4.1, ишУбактысы: '9:00-19:00' },
+                    { id: 503, аталышы: 'ДАСТАН', түрү: 'Жаймакана', баалоо: 4.0, ишУбактысы: '9:00-18:00' }
+                ],
+                6: [ // ЖАНЫ-ЖОЛ
+                    { id: 601, аталышы: 'СЕМЕЙКА', түрү: 'Дүкөн', баалоо: 4.3, ишУбактысы: '8:00-20:00' },
+                    { id: 602, аталышы: 'АНАУ-МЫНАУ', түрү: 'Жаймакана', баалоо: 4.5, ишУбактысы: '9:00-19:00' },
+                    { id: 603, аталышы: 'ДУЙШОК АПА', түрү: 'Жаймакана', баалоо: 4.7, ишУбактысы: '8:00-18:00' }
+                ]
+            }
+        };
+
+        const категориялар = {
+            'Ичимдиктер': { иконка: 'fas fa-wine-bottle', түсү: '#2196F3' },
+            'Наан буюмдары': { иконка: 'fas fa-bread-slice', түсү: '#FF9800' },
+            'Тамеки': { иконка: 'fas fa-smoking', түсү: '#795548' },
+            'Сүт буюмдары': { иконка: 'fas fa-cheese', түсү: '#4CAF50' },
+            'Дандар': { иконка: 'fas fa-wheat-awn', түсү: '#8BC34A' },
+            'Жашылчалар': { иконка: 'fas fa-carrot', түсү: '#CDDC39' },
+            'Автодеталдар': { иконка: 'fas fa-car', түсү: '#607D8B' },
+            'Шириндүүлөр': { иконка: 'fas fa-candy-cane', түсү: '#E91E63' },
+            'Консервалар': { иконка: 'fas fa-can-food', түсү: '#FF5722' },
+            'Майлар': { иконка: 'fas fa-oil-can', түсү: '#FFC107' },
+            'Тамак-аш': { иконка: 'fas fa-utensils', түсү: '#FF5722' },
+            'Темир-буюмдар': { иконка: 'fas fa-tools', түсү: '#795548' }
+        };
+
+        // Товарларды жүктөө
+        let товарлар = JSON.parse(localStorage.getItem('нарынТоварлар')) || {};
+        let себет = JSON.parse(localStorage.getItem('нарынСебет')) || [];
+        let учурдагыКөчө = null;
+        let учурдагыДүкөн = null;
+        let учурдагыКатегория = null;
+        let товарКошууРежими = false;
+        let өзгөртүлүүчүТоварId = null;
+        let саныКошулаТурганТоварId = null;
+
+        // Баштоо
+        document.addEventListener('DOMContentLoaded', function() {
+            көчөлөрдүКөрсөтүү();
+            себеттиЖаңыртуу();
+            
+            // Сүрөт URL өзгөргөндө көрсөтүү
+            document.getElementById('productImageUrl').addEventListener('input', function() {
+                const url = this.value.trim();
+                const превью = document.getElementById('imagePreview');
+                if (url && (url.startsWith('http://') || url.startsWith('https://'))) {
+                    превью.innerHTML = `<img src="${url}" alt="Сүрөт превью" onerror="сүрөтЖүктөлбөдө()">`;
+                } else if (url === '') {
+                    превью.innerHTML = `
+                        <div class="text-center text-muted">
+                            <i class="fas fa-image fa-3x mb-3"></i>
+                            <p>Сүрөт көрүнөт</p>
+                        </div>
+                    `;
+                }
+            });
+        });
+
+        // Баардык модалдарды жабуу
+        function жабууБаардыкМодалдарды() {
+            document.querySelectorAll('.modal-content').forEach(modal => {
+                modal.classList.remove('open');
+            });
+            document.getElementById('modalOverlay').classList.remove('show');
+        }
+
+        // Көчөлөрдү көрсөтүү
+        function көчөлөрдүКөрсөтүү() {
+            учурдагыКөчө = null;
+            учурдагыДүкөн = null;
+            учурдагыКатегория = null;
+            товарКошууРежими = false;
+            
+            document.getElementById('навигацияКөмөкчүсү').innerHTML = `
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item active"><i class="fas fa-map-marker-alt me-2"></i>КӨЧӨЛӨР</li>
+                </ol>
+            `;
+            
+            document.querySelector('.btn-back').style.display = 'none';
+            
+            let мазмун = '<h3 class="mb-4 text-center" style="color: #1e3c72;">КӨЧӨЛӨРДҮ ТАНДАҢЫЗ</h3>';
+            мазмун += '<button class="btn-add-shop mb-4" onclick="жаныДүкөнКошуу()">';
+            мазмун += '<i class="fas fa-plus me-2"></i>ЖАҢЫ ДҮКӨН КОШУУ';
+            мазмун += '</button>';
+            мазмун += '<div class="street-grid">';
+            
+            маалыматтар.көчөлөр.forEach(көчө => {
+                мазмун += `
+                    <div class="card street-card" onclick="көчөнүТандоо(${көчө.id})">
+                        <div class="card-body">
+                            <div class="street-name">${көчө.аталышы}</div>
+                            <div class="shop-count">
+                                <i class="fas fa-store me-2"></i>${көчө.дүкөндөр} дүкөн
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-sm btn-outline-danger" onclick="көчөнүӨчүрүү(event, ${көчө.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                                <small class="text-muted ms-2">Дүкөндөрдү көрүү үчүн чыкылдатыңыз</small>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            мазмун += '</div>';
+            document.getElementById('негизгиМазмун').innerHTML = мазмун;
+            себеттиЖаңыртуу();
+        }
+
+        // Жаңы көчө кошуу
+        function жаныКөчөКошуу() {
+            const жаныКөчөАты = prompt('Жаңы көчөнүн атын киргизиңиз:');
+            if (жаныКөчөАты && жаныКөчөАты.trim()) {
+                const жаныId = маалыматтар.көчөлөр.length > 0 ? 
+                    Math.max(...маалыматтар.көчөлөр.map(k => k.id)) + 1 : 1;
+                
+                маалыматтар.көчөлөр.push({
+                    id: жаныId,
+                    аталышы: жаныКөчөАты.trim().toUpperCase(),
+                    дүкөндөр: 0
+                });
+                
+                маалыматтар.дүкөндөр[жаныId] = [];
+                сактооМаалыматтарды();
+                көчөлөрдүКөрсөтүү();
+                билдирүүКөрсөтүү('Жаңы көчө ийгиликтүү кошулду!');
+            }
+        }
+
+        // Көчөнү өчүрүү
+        function көчөнүӨчүрүү(event, көчөId) {
+            event.stopPropagation();
+            if (confirm('Бул көчөнү жана андагы бардык дүкөндөрдү өчүрүүнү каалайсызбы?')) {
+                const көчөИндекс = маалыматтар.көчөлөр.findIndex(k => k.id === көчөId);
+                if (көчөИндекс !== -1) {
+                    маалыматтар.көчөлөр.splice(көчөИндекс, 1);
+                    delete маалыматтар.дүкөндөр[көчөId];
+                    delete товарлар[көчөId];
+                    сактооМаалыматтарды();
+                    көчөлөрдүКөрсөтүү();
+                    билдирүүКөрсөтүү('Көчө ийгиликтүү өчүрүлдү!');
+                }
+            }
+        }
+
+        // Көчөлөрдү башкаруу
+        function көчөлөрдүБашкаруу() {
+            let мазмун = '<h3 class="section-title">КӨЧӨЛӨРДҮ БАШКАРУУ</h3>';
+            мазмун += '<div class="row">';
+            
+            маалыматтар.көчөлөр.forEach(көчө => {
+                const дүкөндөр = маалыматтар.дүкөндөр[көчө.id] || [];
+                мазмун += `
+                    <div class="col-md-6 col-lg-4 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h5 class="card-title">${көчө.аталышы}</h5>
+                                <p class="card-text">Дүкөндөр: ${дүкөндөр.length}</p>
+                                <button class="btn btn-sm btn-primary" onclick="көчөнүТандоо(${көчө.id})">
+                                    <i class="fas fa-eye me-1"></i>Көрүү
+                                </button>
+                                <button class="btn btn-sm btn-warning" onclick="көчөнүӨзгөртүү(${көчө.id})">
+                                    <i class="fas fa-edit me-1"></i>Өзгөртүү
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            мазмун += '</div>';
+            мазмун += '<button class="btn btn-primary mt-3" onclick="көчөлөрдүКөрсөтүү()">';
+            мазмун += '<i class="fas fa-arrow-left me-2"></i>Артка';
+            мазмун += '</button>';
+            
+            document.getElementById('негизгиМазмун').innerHTML = мазмун;
+        }
+
+        // Көчөнү өзгөртүү
+        function көчөнүӨзгөртүү(көчөId) {
+            const көчө = маалыматтар.көчөлөр.find(k => k.id === көчөId);
+            if (көчө) {
+                const жаныАты = prompt('Көчөнүн жаңы атын киргизиңиз:', көчө.аталышы);
+                if (жаныАты && жаныАты.trim()) {
+                    көчө.аталышы = жаныАты.trim().toUpperCase();
+                    сактооМаалыматтарды();
+                    көчөлөрдүБашкаруу();
+                    билдирүүКөрсөтүү('Көчө аты ийгиликтүү өзгөртүлдү!');
+                }
+            }
+        }
+
+        // Көчөнү тандоо
+        function көчөнүТандоо(көчөId) {
+            const көчө = маалыматтар.көчөлөр.find(k => k.id === көчөId);
+            учурдагыКөчө = көчө;
+            учурдагыДүкөн = null;
+            учурдагыКатегория = null;
+            товарКошууРежими = false;
+            
+            document.getElementById('навигацияКөмөкчүсү').innerHTML = `
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item" style="cursor: pointer;" onclick="көчөлөрдүКөрсөтүү()">
+                        <i class="fas fa-map-marker-alt me-2"></i>КӨЧӨЛӨР
+                    </li>
+                    <li class="breadcrumb-item active"><i class="fas fa-road me-2"></i>${көчө.аталышы}</li>
+                </ol>
+            `;
+            
+            document.querySelector('.btn-back').style.display = 'block';
+            
+            let мазмун = `<h3 class="mb-4 text-center" style="color: #1e3c72;">${көчө.аталышы} - ДҮКӨНДӨР</h3>`;
+            мазмун += '<button class="btn-add-shop mb-4" onclick="жаныДүкөнКошуу()">';
+            мазмун += '<i class="fas fa-plus me-2"></i>ЖАҢЫ ДҮКӨН КОШУУ';
+            мазмун += '</button>';
+            
+            if (маалыматтар.дүкөндөр[көчөId] && маалыматтар.дүкөндөр[көчөId].length > 0) {
+                мазмун += '<div class="shop-grid">';
+                маалыматтар.дүкөндөр[көчөId].forEach(дүкөн => {
+                    const баалооЖылдыздары = '★'.repeat(Math.floor(дүкөн.баалоо)) + '☆'.repeat(5 - Math.floor(дүкөн.баалоо));
+                    const дүкөнТиби = дүкөн.түрү === 'Супермаркет' ? 'shop-type-supermarket' :
+                                      дүкөн.түрү === 'Автодеталдар' ? 'shop-type-auto' :
+                                      дүкөн.түрү === 'Жаймакана' ? 'shop-type-general' : 'shop-type-grocery';
+                    
+                    мазмун += `
+                        <div class="card shop-card" onclick="дүкөндүТандоо(${дүкөн.id})">
+                            <div class="card-body">
+                                <div class="shop-name">${дүкөн.аталышы}</div>
+                                <div class="mb-3">
+                                    <span class="${дүкөнТиби} shop-type-badge">${дүкөн.түрү}</span>
+                                </div>
+                                <div class="mb-3">
+                                    <div class="rating">${баалооЖылдыздары}</div>
+                                    <small class="text-muted">${дүкөн.баалоо}/5</small>
+                                </div>
+                                <p class="mb-1"><i class="far fa-clock me-2"></i>${дүкөн.ишУбактысы}</p>
+                                <div class="mt-3">
+                                    <button class="btn btn-sm btn-outline-danger" onclick="дүкөндүӨчүрүү(event, ${дүкөн.id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                    <small class="text-muted ms-2">Товарларды көрүү үчүн чыкылдатыңыз</small>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                мазмун += '</div>';
+            } else {
+                мазмун += '<div class="alert alert-info text-center">Бул көчөдө дүкөн жок. Жаңы дүкөн кошуңуз.</div>';
+            }
+            
+            document.getElementById('негизгиМазмун').innerHTML = мазмун;
+            себеттиЖаңыртуу();
+        }
+
+        // Жаңы дүкөн кошуу
+        function жаныДүкөнКошуу() {
+            if (!учурдагыКөчө) {
+                alert('Алгач көчө тандаңыз!');
+                return;
+            }
+            
+            document.getElementById('shopName').value = '';
+            document.getElementById('shopType').value = 'Дүкөн';
+            document.getElementById('shopHours').value = '8:00-20:00';
+            document.getElementById('shopRating').value = '4.0';
+            
+            document.getElementById('addShopModal').classList.add('open');
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // Дүкөндү сактоо
+        function дүкөндүСактоо() {
+            const аталышы = document.getElementById('shopName').value.trim();
+            const түрү = document.getElementById('shopType').value;
+            const ишУбактысы = document.getElementById('shopHours').value.trim();
+            const баалоо = parseFloat(document.getElementById('shopRating').value);
+            
+            if (!аталышы || !ишУбактысы) {
+                alert('Дүкөн атын жана иш убактысын толтуруңуз!');
+                return;
+            }
+            
+            if (баалоо < 1 || баалоо > 5) {
+                alert('Баалоо 1ден 5ке чейин болушу керек!');
+                return;
+            }
+            
+            const көчөId = учурдагыКөчө.id;
+            
+            // Жаңы ID түзүү
+            const бардыкДүкөндөр = Object.values(маалыматтар.дүкөндөр).flat();
+            const жаныId = бардыкДүкөндөр.length > 0 ? 
+                Math.max(...бардыкДүкөндөр.map(d => d.id)) + 1 : 100;
+            
+            // Дүкөндү кошуу
+            if (!маалыматтар.дүкөндөр[көчөId]) {
+                маалыматтар.дүкөндөр[көчөId] = [];
+            }
+            
+            маалыматтар.дүкөндөр[көчөId].push({
+                id: жаныId,
+                аталышы: аталышы.toUpperCase(),
+                түрү: түрү,
+                баалоо: баалоо,
+                ишУбактысы: ишУбактысы
+            });
+            
+            // Көчөдөгү дүкөндөр санын жаңыртуу
+            const көчө = маалыматтар.көчөлөр.find(k => k.id === көчөId);
+            if (көчө) {
+                көчө.дүкөндөр = маалыматтар.дүкөндөр[көчөId].length;
+            }
+            
+            сактооМаалыматтарды();
+            жабууБаардыкМодалдарды();
+            көчөнүТандоо(көчөId);
+            билдирүүКөрсөтүү('Жаңы дүкөн ийгиликтүү кошулду!');
+        }
+
+        // Дүкөндү өчүрүү
+        function дүкөндүӨчүрүү(event, дүкөнId) {
+            event.stopPropagation();
+            if (confirm('Бул дүкөндү жана анын бардык товарларын өчүрүүнү каалайсызбы?')) {
+                for (const көчөId in маалыматтар.дүкөндөр) {
+                    const индекс = маалыматтар.дүкөндөр[көчөId].findIndex(d => d.id === дүкөнId);
+                    if (индекс !== -1) {
+                        маалыматтар.дүкөндөр[көчөId].splice(индекс, 1);
+                        
+                        // Көчөдөгү дүкөндөр санын жаңыртуу
+                        const көчө = маалыматтар.көчөлөр.find(k => k.id === parseInt(көчөId));
+                        if (көчө) {
+                            көчө.дүкөндөр = маалыматтар.дүкөндөр[көчөId].length;
+                        }
+                        
+                        // Товарларды өчүрүү
+                        delete товарлар[дүкөнId];
+                        localStorage.setItem('нарынТоварлар', JSON.stringify(товарлар));
+                        
+                        break;
+                    }
+                }
+                
+                сактооМаалыматтарды();
+                көчөнүТандоо(учурдагыКөчө.id);
+                билдирүүКөрсөтүү('Дүкөн ийгиликтүү өчүрүлдү!');
+            }
+        }
+
+        // Дүкөндү тандоо
+       // Дүкөндү тандоо
+function дүкөндүТандоо(дүкөнId) {
+    let дүкөн = null;
+    let көчөId = null;
+    
+    // Дүкөндү жана көчөнү табуу
+    for (const [ачкыч, дүкөндөр] of Object.entries(маалыматтар.дүкөндөр)) {
+        const табылганДүкөн = дүкөндөр.find(d => d.id === дүкөнId);
+        if (табылганДүкөн) {
+            дүкөн = табылганДүкөн;
+            көчөId = parseInt(ачкыч);
+            break;
+        }
+    }
+    
+    if (!дүкөн) return;
+    
+    const көчө = маалыматтар.көчөлөр.find(k => k.id === көчөId);
+    учурдагыДүкөн = дүкөн;
+    учурдагыКатегория = null;
+    товарКошууРежими = false;
+    
+    document.getElementById('навигацияКөмөкчүсү').innerHTML = `
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item" style="cursor: pointer;" onclick="көчөлөрдүКөрсөтүү()">
+                <i class="fas fa-map-marker-alt me-2"></i>КӨЧӨЛӨР
+            </li>
+            <li class="breadcrumb-item" style="cursor: pointer;" onclick="көчөнүТандоо(${көчөId})">
+                <i class="fas fa-road me-2"></i>${көчө.аталышы}
+            </li>
+            <li class="breadcrumb-item active"><i class="fas fa-store me-2"></i>${дүкөн.аталышы}</li>
+        </ol>
+    `;
+    
+    document.querySelector('.btn-back').style.display = 'block';
+    
+    let мазмун = `
+        <div class="current-shop-info">
+            <div class="current-shop-name">${дүкөн.аталышы}</div>
+            <div class="current-shop-type mb-3">${дүкөн.түрү}</div>
+            <div class="mb-2">
+                <i class="far fa-clock me-2"></i>Иш убактысы: ${дүкөн.ишУбактысы}
+            </div>
+            <div>
+                <i class="fas fa-map-marker-alt me-2"></i>${көчө.аталышы} көчөсү
+            </div>
+        </div>
+        <h4 class="section-title">КАТЕГОРИЯЛАРДЫ ТАНДАҢЫЗ</h4>
+    `;
+    
+    // ВСЕГДА ПОКАЗЫВАЙТЕ ВСЕ КАТЕГОРИИ
+    мазмун += '<div class="category-grid">';
+    
+    Object.keys(категориялар).forEach(категорияАты => {
+        const категория = категориялар[категорияАты];
+        const дүкөнТоварлары = товарлар[дүкөнId] || {};
+        const категориядагыТоварлар = дүкөнТоварлары[категорияАты] || [];
+        const жалпыТоварлар = категориядагыТоварлар.length;
+        
+        мазмун += `
+            <button class="category-card" onclick="категорияныКөрсөтүү('${категорияАты}', ${дүкөнId})" 
+                    style="border-left: 5px solid ${категория.түсү};">
+                <div class="category-icon">
+                    <i class="${категория.иконка}"></i>
+                </div>
+                <div class="category-name">${категорияАты}</div>
+                <div>
+                    <small>${жалпыТоварлар} товар</small>
+                </div>
+            </button>
+        `;
+    });
+    
+    мазмун += '</div>';
+    document.getElementById('негизгиМазмун').innerHTML = мазмун;
+    себеттиЖаңыртуу();
+}
+
+        // Категорияны көрсөтүү
+        function категорияныКөрсөтүү(категорияАты, дүкөнId) {
+            учурдагыКатегория = категорияАты;
+            товарКошууРежими = false;
+            
+            document.getElementById('навигацияКөмөкчүсү').innerHTML = `
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item" style="cursor: pointer;" onclick="көчөлөрдүКөрсөтүү()">
+                        <i class="fas fa-map-marker-alt me-2"></i>КӨЧӨЛӨР
+                    </li>
+                    <li class="breadcrumb-item" style="cursor: pointer;" onclick="көчөнүТандоо(${учурдагыКөчө.id})">
+                        <i class="fas fa-road me-2"></i>${учурдагыКөчө.аталышы}
+                    </li>
+                    <li class="breadcrumb-item" style="cursor: pointer;" onclick="дүкөндүТандоо(${дүкөнId})">
+                        <i class="fas fa-store me-2"></i>${учурдагыДүкөн.аталышы}
+                    </li>
+                    <li class="breadcrumb-item active"><i class="fas fa-box me-2"></i>${категорияАты}</li>
+                </ol>
+            `;
+            
+            document.querySelector('.btn-back').style.display = 'block';
+            
+            let мазмун = `
+                <div class="current-shop-info">
+                    <div class="current-shop-name">${учурдагыДүкөн.аталышы}</div>
+                    <div class="current-shop-type">${категорияАты}</div>
+                    <div>
+                        <i class="fas fa-map-marker-alt me-2"></i>${учурдагыКөчө.аталышы} көчөсү
+                    </div>
+                </div>
+                <button class="btn-add-product" onclick="жаныТоварКошуу(${дүкөнId}, '${категорияАты}')">
+                    <i class="fas fa-plus me-2"></i>ЖАҢЫ ТОВАР КОШУУ
+                </button>
+                <h4 class="section-title">${категорияАты.toUpperCase()}</h4>
+            `;
+            
+            const дүкөнТоварлары = товарлар[дүкөнId] || {};
+            const категориядагыТоварлар = дүкөнТоварлары[категорияАты] || [];
+            
+            if (категориядагыТоварлар.length > 0) {
+                мазмун += '<div class="product-grid">';
+                
+                категориядагыТоварлар.forEach(товар => {
+                    const саны = товар.саны || 0;
+                    const саныТекшерүү = саны > 10 ? 'stock-good' : саны > 0 ? 'stock-warning' : 'stock-danger';
+                    const саныТекшерүүТекст = саны > 10 ? 'Көп' : саны > 0 ? 'Аз' : 'Жок';
+                    
+                    мазмун += `
+                        <div class="product-card">
+                            ${товар.сүрөтү ? 
+                                `<img src="${товар.сүрөтү}" alt="${товар.аталышы}" class="product-image" onerror="булТоварСүрөтүнКөрсөт(this)">` : 
+                                `<div class="default-product-image">
+                                    <i class="fas fa-box"></i>
+                                </div>`
+                            }
+                            <div class="product-name">${товар.аталышы}</div>
+                            <div class="product-price">${товар.баасы} сом</div>
+                            <div class="product-unit">${товар.өлчөмү}</div>
+                            <div class="product-stock">
+                                <i class="fas fa-boxes"></i>
+                                Саны: ${саны}
+                                <span class="stock-indicator ${саныТекшерүү}">${саныТекшерүүТекст}</span>
+                            </div>
+                            <div class="stock-controls mb-2">
+                                <button class="btn-stock" onclick="санынӨзгөртүү(${дүкөнId}, '${категорияАты}', ${товар.id}, -1)">-</button>
+                                <input type="number" class="stock-input" value="${саны}" readonly>
+                                <button class="btn-stock" onclick="санынӨзгөртүү(${дүкөнId}, '${категорияАты}', ${товар.id}, 1)">+</button>
+                                <button class="btn-stock" onclick="санынКошууМодалынАчуу(${дүкөнId}, '${категорияАты}', ${товар.id}, '${товар.аталышы}')">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn-add-to-cart" onclick="себеткеКошуу(${дүкөнId}, '${категорияАты}', ${товар.id})" ${саны === 0 ? 'disabled' : ''}>
+                                    <i class="fas fa-cart-plus me-2"></i>Себетке
+                                </button>
+                                <button class="btn-edit" onclick="товардуӨзгөртүү(${дүкөнId}, '${категорияАты}', ${товар.id})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn-delete" onclick="товардуӨчүрүү(${дүкөнId}, '${категорияАты}', ${товар.id})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                мазмун += '</div>';
+            } else {
+                мазмун += `
+                    <div class="alert alert-info text-center">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Бул категорияда товар жок. "Жаңы товар кошуу" баскычын басыңыз.
+                    </div>
+                `;
+            }
+            
+            document.getElementById('негизгиМазмун').innerHTML = мазмун;
+            себеттиЖаңыртуу();
+        }
+
+        // Товар санын өзгөртүү
+        function санынӨзгөртүү(дүкөнId, категорияАты, товарId, өзгөрүү) {
+            if (!товарлар[дүкөнId] || !товарлар[дүкөнId][категорияАты]) return;
+            
+            const товарИндекс = товарлар[дүкөнId][категорияАты].findIndex(t => t.id === товарId);
+            if (товарИндекс !== -1) {
+                let жаныСаны = (товарлар[дүкөнId][категорияАты][товарИндекс].саны || 0) + өзгөрүү;
+                if (жаныСаны < 0) жаныСаны = 0;
+                
+                товарлар[дүкөнId][категорияАты][товарИндекс].саны = жаныСаны;
+                localStorage.setItem('нарынТоварлар', JSON.stringify(товарлар));
+                категорияныКөрсөтүү(категорияАты, дүкөнId);
+            }
+        }
+
+        // Саны кошуу модалын ачуу
+        function санынКошууМодалынАчуу(дүкөнId, категорияАты, товарId, товарАты) {
+            саныКошулаТурганТоварId = { дүкөнId, категорияАты, товарId };
+            document.getElementById('stockProductName').textContent = `Товар: ${товарАты}`;
+            document.getElementById('addStockAmount').value = '10';
+            document.getElementById('addStockModal').classList.add('open');
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // Санын кошуу
+        function санынКошуу() {
+            if (!саныКошулаТурганТоварId) return;
+            
+            const { дүкөнId, категорияАты, товарId } = саныКошулаТурганТоварId;
+            const кошулаТурганСаны = parseInt(document.getElementById('addStockAmount').value);
+            
+            if (кошулаТурганСаны <= 0) {
+                alert('Кошула турган саны оң сан болушу керек!');
+                return;
+            }
+            
+            if (товарлар[дүкөнId] && товарлар[дүкөнId][категорияАты]) {
+                const товарИндекс = товарлар[дүкөнId][категорияАты].findIndex(t => t.id === товарId);
+                if (товарИндекс !== -1) {
+                    товарлар[дүкөнId][категорияАты][товарИндекс].саны = 
+                        (товарлар[дүкөнId][категорияАты][товарИндекс].саны || 0) + кошулаТурганСаны;
+                    
+                    localStorage.setItem('нарынТоварлар', JSON.stringify(товарлар));
+                    жабууБаардыкМодалдарды();
+                    категорияныКөрсөтүү(категорияАты, дүкөнId);
+                    билдирүүКөрсөтүү(`${кошулаТурганСаны} даана товар саны кошулду!`);
+                }
+            }
+            
+            саныКошулаТурганТоварId = null;
+        }
+
+        // Жаңы товар кошуу
+        function жаныТоварКошуу(дүкөнId, категорияАты) {
+            товарКошууРежими = true;
+            өзгөртүлүүчүТоварId = null;
+            
+            // Форманы тазалоо
+            document.getElementById('productName').value = '';
+            document.getElementById('productPrice').value = '';
+            document.getElementById('productUnit').value = '';
+            document.getElementById('productStock').value = '50';
+            document.getElementById('productImageUrl').value = '';
+            document.getElementById('imagePreview').innerHTML = `
+                <div class="text-center text-muted">
+                    <i class="fas fa-image fa-3x mb-3"></i>
+                    <p>Сүрөт көрүнөт</p>
+                </div>
+            `;
+            
+            // Модалды ачуу
+            document.getElementById('addProductModal').classList.add('open');
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // Товарду өзгөртүү
+        function товардуӨзгөртүү(дүкөнId, категорияАты, товарId) {
+            if (!товарлар[дүкөнId] || !товарлар[дүкөнId][категорияАты]) return;
+            
+            const товар = товарлар[дүкөнId][категорияАты].find(t => t.id === товарId);
+            if (!товар) return;
+            
+            товарКошууРежими = true;
+            өзгөртүлүүчүТоварId = товарId;
+            
+            // Форманы толтуруу
+            document.getElementById('productName').value = товар.аталышы;
+            document.getElementById('productPrice').value = товар.баасы;
+            document.getElementById('productUnit').value = товар.өлчөмү;
+            document.getElementById('productStock').value = товар.саны || 0;
+            document.getElementById('productImageUrl').value = товар.сүрөтү || '';
+            
+            if (товар.сүрөтү) {
+                document.getElementById('imagePreview').innerHTML = `<img src="${товар.сүрөтү}" alt="Сүрөт превью">`;
+            }
+            
+            // Модалды ачуу
+            document.getElementById('addProductModal').classList.add('open');
+            document.getElementById('modalOverlay').classList.add('show');
+        }
+
+        // Товарду өчүрүү
+        function товардуӨчүрүү(дүкөнId, категорияАты, товарId) {
+            if (confirm('Бул товарды чын эле өчүрүүнү каалайсызбы?')) {
+                if (товарлар[дүкөнId] && товарлар[дүкөнId][категорияАты]) {
+                    товарлар[дүкөнId][категорияАты] = товарлар[дүкөнId][категорияАты].filter(t => t.id !== товарId);
+                    localStorage.setItem('нарынТоварлар', JSON.stringify(товарлар));
+                    категорияныКөрсөтүү(категорияАты, дүкөнId);
+                    билдирүүКөрсөтүү('Товар ийгиликтүү өчүрүлдү!');
+                }
+            }
+        }
+
+        // Товарды сактоо
+        function товардыСактоо() {
+            const аталышы = document.getElementById('productName').value.trim();
+            const баасы = parseFloat(document.getElementById('productPrice').value);
+            const өлчөмү = document.getElementById('productUnit').value.trim();
+            const саны = parseInt(document.getElementById('productStock').value);
+            const сүрөтү = document.getElementById('productImageUrl').value.trim();
+            
+            if (!аталышы || !баасы || !өлчөмү || саны < 0) {
+                alert('Аты, баасы, өлчөмү жана санын толтуруңуз!');
+                return;
+            }
+            
+            if (баасы <= 0) {
+                alert('Баасы оң сан болушу керек!');
+                return;
+            }
+            
+            const дүкөнId = учурдагыДүкөн.id;
+            const категорияАты = учурдагыКатегория;
+            
+            // Товарлар структурасын түзүү
+            if (!товарлар[дүкөнId]) {
+                товарлар[дүкөнId] = {};
+            }
+            
+            if (!товарлар[дүкөнId][категорияАты]) {
+                товарлар[дүкөнId][категорияАты] = [];
+            }
+            
+            if (өзгөртүлүүчүТоварId) {
+                // Товарду өзгөртүү
+                const индекс = товарлар[дүкөнId][категорияАты].findIndex(t => t.id === өзгөртүлүүчүТоварId);
+                if (индекс !== -1) {
+                    товарлар[дүкөнId][категорияАты][индекс] = {
+                        id: өзгөртүлүүчүТоварId,
+                        аталышы,
+                        баасы,
+                        өлчөмү,
+                        саны: саны || 0,
+                        сүрөтү: сүрөтү || undefined
+                    };
+                }
+            } else {
+                // Жаңы товар кошуу
+                const бардыкТоварлар = Object.values(товарлар).flatMap(d => Object.values(d).flat());
+                const жаныId = бардыкТоварлар.length > 0 ? 
+                    Math.max(...бардыкТоварлар.map(t => t.id)) + 1 : 1000;
+                
+                товарлар[дүкөнId][категорияАты].push({
+                    id: жаныId,
+                    аталышы,
+                    баасы,
+                    өлчөмү,
+                    саны: саны || 0,
+                    сүрөтү: сүрөтү || undefined
+                });
+            }
+            
+            // Локальдык сактагычка сактоо
+            localStorage.setItem('нарынТоварлар', JSON.stringify(товарлар));
+            
+            // Модалды жабуу
+            жабууБаардыкМодалдарды();
+            
+            // Категорияны кайра көрсөтүү
+            категорияныКөрсөтүү(категорияАты, дүкөнId);
+            
+            // Билдирүү көрсөтүү
+            билдирүүКөрсөтүү(өзгөртүлүүчүТоварId ? 'Товар ийгиликтүү өзгөртүлдү!' : 'Товар ийгиликтүү кошулду!');
+            
+            өзгөртүлүүчүТоварId = null;
+        }
+
+        // Себетке кошуу (товардын санын текшерүү менен)
+        function себеткеКошуу(дүкөнId, категорияАты, товарId) {
+            if (!товарлар[дүкөнId] || !товарлар[дүкөнId][категорияАты]) return;
+            
+            const товар = товарлар[дүкөнId][категорияАты].find(t => t.id === товарId);
+            if (!товар || (товар.саны || 0) <= 0) {
+                билдирүүКөрсөтүү('Товар жок же саны бош!');
+                return;
+            }
+            
+            // Себетте бар экендигин текшерүү
+            const барТовар = себет.find(item => item.id === товарId);
+            
+            if (барТовар) {
+                // Себеттеги саны менен дүкөндөгү санын салыштыруу
+                if (барТовар.саны >= (товар.саны || 0)) {
+                    билдирүүКөрсөтүү('Товар саны жеткисиз!');
+                    return;
+                }
+                барТовар.саны += 1;
+            } else {
+                // Жаңы товарды кошуу
+                себет.push({ 
+                    id: товарId, 
+                    аталышы: товар.аталышы, 
+                    баасы: товар.баасы,
+                    саны: 1,
+                    дүкөнId: дүкөнId,
+                    дүкөн: учурдагыДүкөн.аталышы,
+                    көчө: учурдагыКөчө.аталышы,
+                    категория: категорияАты
+                });
+            }
+            
+            // Себетти сактоо
+            localStorage.setItem('нарынСебет', JSON.stringify(себет));
+            
+            себеттиЖаңыртуу();
+            билдирүүКөрсөтүү(`${товар.аталышы} себетке кошулду!`);
+        }
+
+        // Себетти жаңыртуу
+        function себеттиЖаңыртуу() {
+            const жалпыТоварлар = себет.reduce((сумма, товар) => сумма + товар.саны, 0);
+            const жалпыСумма = себет.reduce((сумма, товар) => сумма + (товар.баасы * товар.саны), 0);
+            
+            document.getElementById('себетСан').textContent = жалпыТоварлар;
+            document.getElementById('себетТоварларСаны').textContent = `${жалпыТоварлар} товар`;
+            document.getElementById('себетЖалпыСуммасы').textContent = жалпыСумма;
+            
+            if (жалпыТоварлар > 0) {
+                document.getElementById('себетМаалыматы').style.display = 'block';
+                document.getElementById('себетЖыйынтыгы').style.display = 'block';
+                document.getElementById('бошСебетЖарлыгы').style.display = 'none';
+                
+                // Себеттеги товарларды көрсөтүү
+                const контейнер = document.getElementById('себетТоварларКонтейнер');
+                контейнер.innerHTML = '';
+                
+                себет.forEach((товар, индекс) => {
+                    const жалпыБаасы = товар.баасы * товар.саны;
+                    const элемент = document.createElement('div');
+                    элемент.className = 'cart-item';
+                    элемент.innerHTML = `
+                        <div class="cart-item-name">${товар.аталышы}</div>
+                        <div class="cart-quantity">
+                            <button class="cart-quantity-btn" onclick="себеттегиТоварСанынАзайтуу(${индекс})">-</button>
+                            <span class="cart-quantity-value">${товар.саны}</span>
+                            <button class="cart-quantity-btn" onclick="себеттегиТоварСанынКөбөйтүү(${индекс})">+</button>
+                        </div>
+                        <div class="cart-item-price">${жалпыБаасы} сом</div>
+                        <button class="cart-item-remove" onclick="себеттенӨчүрүү(${индекс})">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    контейнер.appendChild(элемент);
+                });
+            } else {
+                document.getElementById('себетМаалыматы').style.display = 'none';
+                document.getElementById('себетЖыйынтыгы').style.display = 'none';
+                document.getElementById('бошСебетЖарлыгы').style.display = 'block';
+            }
+        }
+
+        // Себеттеги товар санын көбөйтүү
+        function себеттегиТоварСанынКөбөйтүү(индекс) {
+            const товар = себет[индекс];
+            
+            // Дүкөндөгү товардын санын текшерүү
+            if (товар.дүкөнId && товар.категория) {
+                const дүкөнТоварлары = товарлар[товар.дүкөнId] || {};
+                const категориядагыТоварлар = дүкөнТоварлары[товар.категория] || [];
+                const дүкөндөгүТовар = категориядагыТоварлар.find(t => t.id === товар.id);
+                
+                if (дүкөндөгүТовар && (дүкөндөгүТовар.саны || 0) > товар.саны) {
+                    товар.саны += 1;
+                    localStorage.setItem('нарынСебет', JSON.stringify(себет));
+                    себеттиЖаңыртуу();
+                } else {
+                    билдирүүКөрсөтүү('Дүкөндө жеткиликтүү саны жок!');
+                }
+            }
+        }
+
+        // Себеттеги товар санын азайтуу
+        function себеттегиТоварСанынАзайтуу(индекс) {
+            if (себет[индекс].саны > 1) {
+                себет[индекс].саны -= 1;
+                localStorage.setItem('нарынСебет', JSON.stringify(себет));
+            } else {
+                себеттенӨчүрүү(индекс);
+            }
+            себеттиЖаңыртуу();
+        }
+
+        // Сатып алуу (товар санын азайтуу менен)
+        function сатыпАлуу() {
+            if (себет.length === 0) {
+                билдирүүКөрсөтүү('Себет бош!');
+                return;
+            }
+            
+            // Бардык товарлардын санын текшерүү
+            for (const себетТовар of себет) {
+                if (себетТовар.дүкөнId && себетТовар.категория) {
+                    const дүкөнТоварлары = товарлар[себетТовар.дүкөнId] || {};
+                    const категориядагыТоварлар = дүкөнТоварлары[себетТовар.категория] || [];
+                    const дүкөндөгүТовар = категориядагыТоварлар.find(t => t.id === себетТовар.id);
+                    
+                    if (!дүкөндөгүТовар || (дүкөндөгүТовар.саны || 0) < себетТовар.саны) {
+                        билдирүүКөрсөтүү(`${себетТовар.аталышы} товарынын саны жеткисиз!`);
+                        return;
+                    }
+                }
+            }
+            
+            // Товарлардын санын азайтуу
+            for (const себетТовар of себет) {
+                if (себетТовар.дүкөнId && себетТовар.категория) {
+                    const дүкөнТоварлары = товарлар[себетТовар.дүкөнId];
+                    if (дүкөнТоварлары && дүкөнТоварлары[себетТовар.категория]) {
+                        const товарИндекс = дүкөнТоварлары[себетТовар.категория].findIndex(t => t.id === себетТовар.id);
+                        if (товарИндекс !== -1) {
+                            дүкөнТоварлары[себетТовар.категория][товарИндекс].саны = 
+                                (дүкөнТоварлары[себетТовар.категория][товарИндекс].саны || 0) - себетТовар.саны;
+                        }
+                    }
+                }
+            }
+            
+            const жалпыСумма = себет.reduce((сумма, товар) => сумма + (товар.баасы * товар.саны), 0);
+            const товарларСаны = себет.reduce((сумма, товар) => сумма + товар.саны, 0);
+            
+            // Маалыматтарды сактоо
+            localStorage.setItem('нарынТоварлар', JSON.stringify(товарлар));
+            localStorage.setItem('нарынСебет', JSON.stringify([]));
+            
+            // Көрсөтүү
+            билдирүүКөрсөтүү(`Сатып алуу ийгиликтүү! ${товарларСаны} товар, жалпы сумма: ${жалпыСумма} сом`);
+            
+            // Себетти тазалоо
+            себет = [];
+            себеттиЖаңыртуу();
+            себеттиЖабуу();
+            
+            // Категорияны жаңыртуу
+            if (учурдагыДүкөн && учурдагыКатегория) {
+                категорияныКөрсөтүү(учурдагыКатегория, учурдагыДүкөн.id);
+            }
+        }
+
+        // Бардык товарларды көрсөтүү
+        function бардыкТоварлардыКөрсөтүү() {
+            let мазмун = '<h3 class="section-title">БАРДЫК ТОВАРЛАР</h3>';
+            
+            let жалпыТоварлар = 0;
+            let жалпыСумма = 0;
+            
+            for (const дүкөнId in товарлар) {
+                const дүкөн = маалыматтар.дүкөндөр[дүкөнId] ? 
+                    маалыматтар.дүкөндөр[дүкөнId].find(d => d.id === parseInt(дүкөнId)) : null;
+                const көчө = маалыматтар.көчөлөр.find(k => маалыматтар.дүкөндөр[k.id] && 
+                    маалыматтар.дүкөндөр[k.id].some(d => d.id === parseInt(дүкөнId)));
+                
+                if (дүкөн && көчө) {
+                    мазмун += `
+                        <div class="card mb-4">
+                            <div class="card-header" style="background: #E8F5E9;">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-store me-2"></i>${дүкөн.аталышы}
+                                    <small class="text-muted ms-2">(${көчө.аталышы})</small>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                    `;
+                    
+                    for (const категорияАты in товарлар[дүкөнId]) {
+                        const категориядагыТоварлар = товарлар[дүкөнId][категорияАты];
+                        жалпыТоварлар += категориядагыТоварлар.length;
+                        
+                        мазмун += `<h6 class="mt-3" style="color: #1e3c72;">${категорияАты} (${категориядагыТоварлар.length})</h6>`;
+                        мазмун += '<div class="row">';
+                        
+                        категориядагыТоварлар.forEach(товар => {
+                            жалпыСумма += товар.баасы;
+                            мазмун += `
+                                <div class="col-md-6 col-lg-4 mb-3">
+                                    <div class="card product-card">
+                                        <div class="card-body">
+                                            <h6 class="card-title">${товар.аталышы}</h6>
+                                            <p class="card-text mb-1">
+                                                Баасы: <strong>${товар.баасы} сом</strong>
+                                            </p>
+                                            <p class="card-text mb-1">
+                                                Саны: <span class="${товар.саны > 10 ? 'text-success' : товар.саны > 0 ? 'text-warning' : 'text-danger'}">
+                                                    ${товар.саны || 0}
+                                                </span>
+                                            </p>
+                                            <p class="card-text mb-0">
+                                                Өлчөмү: ${товар.өлчөмү}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        
+                        мазмун += '</div>';
+                    }
+                    
+                    мазмун += '</div></div>';
+                }
+            }
+            
+            if (жалпыТоварлар === 0) {
+                мазмун += '<div class="alert alert-info text-center">Товар жок</div>';
+            }
+            
+            мазмун += `
+                <div class="alert alert-primary">
+                    <h5><i class="fas fa-chart-bar me-2"></i>Статистика</h5>
+                    <p class="mb-1">Жалпы товарлар: ${жалпыТоварлар}</p>
+                    <p class="mb-0">Орточо баа: ${жалпыТоварлар > 0 ? (жалпыСумма / жалпыТоварлар).toFixed(2) : 0} сом</p>
+                </div>
+            `;
+            
+            мазмун += '<button class="btn btn-primary mt-3" onclick="көчөлөрдүКөрсөтүү()">';
+            мазмун += '<i class="fas fa-arrow-left me-2"></i>Артка';
+            мазмун += '</button>';
+            
+            document.getElementById('негизгиМазмун').innerHTML = мазмун;
+        }
+
+        // Статистика көрсөтүү
+        function статистикаКөрсөтүү() {
+            let жалпыТоварлар = 0;
+            let жалпыДүкөндөр = 0;
+            let жалпыКөчөлөр = маалыматтар.көчөлөр.length;
+            let жалпыСатылымдар = 0;
+            
+            for (const дүкөнId in товарлар) {
+                жалпыДүкөндөр++;
+                for (const категория in товарлар[дүкөнId]) {
+                    жалпыТоварлар += товарлар[дүкөнId][категория].length;
+                }
+            }
+            
+            let мазмун = '<h3 class="section-title">СТАТИСТИКА</h3>';
+            мазмун += '<div class="row">';
+            
+            мазмун += `
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h1 class="display-4 text-primary">${жалпыКөчөлөр}</h1>
+                            <p class="card-text">Көчөлөр</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            мазмун += `
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h1 class="display-4 text-success">${жалпыДүкөндөр}</h1>
+                            <p class="card-text">Дүкөндөр</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            мазмун += `
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h1 class="display-4 text-warning">${жалпыТоварлар}</h1>
+                            <p class="card-text">Товарлар</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            мазмун += `
+                <div class="col-md-6 col-lg-3 mb-3">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h1 class="display-4 text-info">${себет.length}</h1>
+                            <p class="card-text">Себеттеги товарлар</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            мазмун += '</div>';
+            мазмун += '<button class="btn btn-primary mt-3" onclick="көчөлөрдүКөрсөтүү()">';
+            мазмун += '<i class="fas fa-arrow-left me-2"></i>Артка';
+            мазмун += '</button>';
+            
+            document.getElementById('негизгиМазмун').innerHTML = мазмун;
+        }
+
+        // Маалыматтарды сактоо
+        function сактооМаалыматтарды() {
+            localStorage.setItem('нарынМаалыматтар', JSON.stringify(маалыматтар));
+        }
+
+        // Артка баруу
+        function арткаБаруу() {
+            if (товарКошууРежими) {
+                товарКошууРежими = false;
+                өзгөртүлүүчүТоварId = null;
+                жабууБаардыкМодалдарды();
+            } else if (учурдагыКатегория) {
+                дүкөндүТандоо(учурдагыДүкөн.id);
+            } else if (учурдагыДүкөн) {
+                көчөнүТандоо(учурдагыКөчө.id);
+            } else if (учурдагыКөчө) {
+                көчөлөрдүКөрсөтүү();
+            }
+        }
+
+        // Себеттен өчүрүү
+        function себеттенӨчүрүү(индекс) {
+            себет.splice(индекс, 1);
+            localStorage.setItem('нарынСебет', JSON.stringify(себет));
+            себеттиЖаңыртуу();
+        }
+
+        // Себетти ачуу
+        function себеттиАчуу() {
+            document.getElementById('cartModal').classList.add('open');
+            document.getElementById('cartOverlay').classList.add('show');
+        }
+
+        // Себетти жабуу
+        function себеттиЖабуу() {
+            document.getElementById('cartModal').classList.remove('open');
+            document.getElementById('cartOverlay').classList.remove('show');
+        }
+
+        // Себетти тазалоо
+        function себеттиТазалоо() {
+            себет = [];
+            localStorage.setItem('нарынСебет', JSON.stringify(себет));
+            себеттиЖаңыртуу();
+            билдирүүКөрсөтүү('Себет тазаланды!');
+        }
+
+        // Билдирүү көрсөтүү
+        function билдирүүКөрсөтүү(кабар) {
+            const билдирүү = document.createElement('div');
+            билдирүү.className = 'notification alert alert-success alert-dismissible fade show';
+            билдирүү.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-check-circle me-3 fa-2x"></i>
+                    <div>
+                        <strong>${кабар}</strong>
+                    </div>
+                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+                </div>
+            `;
+            
+            document.body.appendChild(билдирүү);
+            
+            // 3 секунддан кийин өчүрүү
+            setTimeout(() => {
+                if (билдирүү.parentNode) {
+                    билдирүү.remove();
+                }
+            }, 3000);
+        }
+
+        // Сүрөт жүктөлбөсө
+        function сүрөтЖүктөлбөдө() {
+            const превью = document.getElementById('imagePreview');
+            превью.innerHTML = `
+                <div class="text-center text-danger">
+                    <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                    <p>Сүрөт жүктөлбөдү</p>
+                    <small>Башка URL дарегин киргизиңиз</small>
+                </div>
+            `;
+        }
+
+        function булТоварСүрөтүнКөрсөт(элемент) {
+            элемент.outerHTML = `
+                <div class="default-product-image">
+                    <i class="fas fa-box"></i>
+                </div>
+            `;
+        }
+    </script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
